@@ -1,0 +1,15 @@
+import django.db.models.deletion
+from django.conf import settings
+from django.db import migrations, models
+import consultations.models
+
+
+class Migration(migrations.Migration):
+    initial = True
+    dependencies = [migrations.swappable_dependency(settings.AUTH_USER_MODEL)]
+    operations = [
+        migrations.CreateModel(name="Establishment", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("name", models.CharField(max_length=180)), ("type", models.CharField(choices=[("hospital", "Hôpital"), ("clinic", "Clinique"), ("pharmacy", "Pharmacie"), ("administration", "Administration")], default="clinic", max_length=24)), ("created_at", models.DateTimeField(auto_now_add=True))]),
+        migrations.CreateModel(name="ConsultationSession", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("session_code", models.CharField(default=consultations.models.make_session_code, max_length=6, unique=True)), ("patient_language", models.CharField(choices=[("fr", "Français"), ("mg", "Malagasy")], default="fr", max_length=2)), ("status", models.CharField(choices=[("waiting", "En attente"), ("active", "En cours"), ("ended", "Terminée")], default="waiting", max_length=10)), ("started_at", models.DateTimeField(blank=True, null=True)), ("ended_at", models.DateTimeField(blank=True, null=True)), ("created_at", models.DateTimeField(auto_now_add=True)), ("establishment", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name="sessions", to="consultations.establishment"))]),
+        migrations.CreateModel(name="ProfessionalProfile", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("full_name", models.CharField(max_length=160)), ("role", models.CharField(default="Soignant·e", max_length=100)), ("establishment", models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name="professionals", to="consultations.establishment")), ("user", models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name="professional_profile", to=settings.AUTH_USER_MODEL))]),
+        migrations.CreateModel(name="Message", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("sender_type", models.CharField(choices=[("patient", "Patient"), ("professional", "Soignant")], max_length=16)), ("content", models.TextField(max_length=2000)), ("content_type", models.CharField(choices=[("text", "Texte"), ("sign", "Signe"), ("voice", "Voix")], default="text", max_length=10)), ("confidence", models.DecimalField(blank=True, decimal_places=2, max_digits=3, null=True)), ("created_at", models.DateTimeField(auto_now_add=True)), ("session", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="messages", to="consultations.consultationsession"))], options={"ordering": ["created_at", "id"]}),
+    ]

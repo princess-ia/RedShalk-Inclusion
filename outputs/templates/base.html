@@ -1,0 +1,13 @@
+{% load static %}<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d7377"><meta name="description" content="Un espace de dialogue accessible entre patients sourds ou malentendants et professionnels de santé.">
+  <title>{% block title %}e-resak@ — Se comprendre. Mieux se soigner.{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}"><script defer src="{% static 'js/translations.js' %}"></script><script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script><script defer src="{% static 'js/app.js' %}"></script><script defer src="{% static 'js/qr-scanner.js' %}"></script><script type="module" src="{% static 'js/mediapipe-demo.js' %}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+  {% if messages %}<div class="toast-stack" role="status" aria-live="polite">{% for message in messages %}<div class="toast {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block body %}{% endblock %}
+</body></html>
